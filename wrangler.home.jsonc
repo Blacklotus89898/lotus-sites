@@ -1,0 +1,8 @@
+{
+  "name": "lotus-home",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "blacklotus89898.ca", "custom_domain": true }],
+  "assets": { "directory": "./sites/home", "not_found_handling": "404-page" }
+}

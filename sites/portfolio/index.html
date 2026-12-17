@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steve Chen, SRE and platform engineer</title>
+<meta name="description" content="Site reliability and platform engineer in Montreal. A self-hosted Kubernetes platform, the Go services that run on it, and robotics middleware in C++.">
+<meta property="og:title" content="Steve Chen, SRE and platform engineer">
+<meta property="og:description" content="A self-hosted Kubernetes platform, the Go services that run on it, and robotics middleware in C++.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.blacklotus89898.ca/">
+<link rel="canonical" href="https://portfolio.blacklotus89898.ca/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="brand" href="/">Steve Chen</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://github.com/Blacklotus89898">GitHub</a></nav>
+</header>
+
+<main id="main">
+<section class="hero">
+<div class="who">
+<h1>I build platforms and keep them running</h1>
+<p>I'm Steve Chen, a site reliability engineer in Montreal. I work on production incidents at Intact, and I'm finishing a software engineering degree with an AI minor at McGill.</p>
+<p class="cta"><a class="btn" href="mailto:hello@blacklotus89898.ca?subject=Hello%20Steve">Email me</a><a class="btn line" href="https://github.com/Blacklotus89898">GitHub</a><a class="btn line" href="https://linkedin.com/in/steve-chen-b08308250">LinkedIn</a></p>
+</div>
+<figure class="flow">
+<figcaption>How a change reaches my own platform</figcaption>
+<ol>
+<li><b>Pull request</b><span>Changes go through git, never by hand</span></li>
+<li><b>Automatic checks</b><span>Schemas, policies, security scan, port conflicts</span></li>
+<li><b>ArgoCD deploys</b><span>The cluster follows the repository</span></li>
+<li><b>Probes every 30 seconds</b><span>Each front door, against a 99% target</span></li>
+<li class="hot"><b>My phone rings</b><span>When the error budget burns too fast</span></li>
+</ol>
+</figure>
+</section>
+
+<section id="work" class="band">
+<div class="title">
+<h2>One platform, run like production</h2>
+<p>More than 20 services on a small Kubernetes cluster at home. The repository is public, and so are 13 written decisions with the options I turned down.</p>
+<p><a class="more" href="https://github.com/Blacklotus89898/Homelab">Read the Homelab repository</a></p>
+</div>
+<figure class="shot"><img src="/img/warden-map.png" width="1440" height="900" alt="Warden's status map: two services are red, and a line links a failing front door to the service behind it"><figcaption>The live map in Warden, my incident tool, shown with demo data: two failures and their likely causes.</figcaption></figure>
+</section>
+
+<section class="band grey">
+<h2>Reliability</h2>
+<ul class="cards">
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Alerts with an error budget</a></h3><p>Each front door has a 99% target over 30 days. Burn-rate alerts separate a real outage from a short blip.</p><p class="stack">VictoriaMetrics, Grafana, blackbox probes</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Warden">Warden</a></h3><p>When an alert fires, it collects the pods, logs, events and matching runbook in one place. It can read the cluster but never change it.</p><p class="stack">Go, Kubernetes API</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/docs/adr/0004-dead-man-switch-push-heartbeat.md">A dead-man's switch</a></h3><p>A cluster that is down can't send an alert. So GitHub watches for its heartbeat and opens an issue when it stops.</p><p class="stack">CronJob, GitHub Actions</p></li>
+</ul>
+</section>
+
+<section class="band">
+<h2>Platform and DevOps</h2>
+<ul class="cards">
+<li><h3><a href="https://github.com/Blacklotus89898/Petal">Petal</a></h3><p>A pipeline orchestrator. Pipelines live as YAML beside the code they build and run as containers, and every run is recorded.</p><p class="stack">Go, SQLite, React, Docker</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/docs/adr/0005-canary-gate-front-door-slo.md">Releases that undo themselves</a></h3><p>A new version of the developer portal gets half of the traffic first. If the front door gets worse, it rolls back by itself.</p><p class="stack">Argo Rollouts, Backstage</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab">A paved road for new services</a></h3><p>A portal template starts each new service with the deployment, checks and documentation already in place.</p><p class="stack">Backstage, ArgoCD, Istio</p></li>
+</ul>
+</section>
+
+<section class="band dark">
+<div class="title"><h2>AI with a hand on the brake</h2><p>I like models that propose, and plain code or a person that decides.</p></div>
+<ul class="cards">
+<li><h3><a href="https://github.com/Blacklotus89898/Tulip">Tulip</a></h3><p>A trading agent that runs on paper money. Claude can propose a trade, fixed risk rules can refuse it, and every step lands in a journal.</p><p class="stack">Go, SQLite, MCP</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/DaVinci">DaVinci</a></h3><p>A knowledge base that AI assistants can search. It merges keyword and meaning-based search over plain Markdown files.</p><p class="stack">Go, SQLite FTS5, Ollama, MCP</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Sprout">Sprout</a></h3><p>A language reader for Mandarin, Cantonese and Spanish, with a conversation tutor that runs on the device.</p><p class="stack">Go, React</p></li>
+</ul>
+</section>
+
+<section class="band">
+<h2>Security</h2>
+<ul class="cards">
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Tripwires at home</a></h3><p>A decoy server sends an alert when somebody touches it. Others report unknown devices and lookups of known dangerous sites.</p><p class="stack">OpenCanary, Pi-hole, Python</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Closed to the internet</a></h3><p>The services are reachable only at home or through a VPN. Secrets in git are encrypted, and changes are scanned before they merge.</p><p class="stack">WireGuard, Sealed Secrets, Trivy, Kyverno</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Oscar">Oscar</a></h3><p>My study notes for the OSCP exam and a terminal workspace for authorized labs. It enforces scope and logs every command.</p><p class="stack">Go</p></li>
+</ul>
+</section>
+
+<section class="band grey split">
+<div>
+<h2>Close to the metal</h2>
+<p class="large"><a href="https://github.com/Blacklotus89898/InHouseROS">InHouseROS</a> is my own robotics middleware in C++. Programs share typed messages through shared memory, or over the network.</p>
+<p>If a program dies while it writes, the others never see half a message. Its tests run under address, undefined-behaviour and thread sanitizers.</p>
+<p>At McGill Robotics I lead software development and built a low-latency video link for driving the robot remotely.</p>
+</div>
+<figure class="shot"><img src="/img/demo-robot.gif" width="400" height="400" loading="lazy" alt="A simulated robot drives a square, stops when its controller is killed, and continues after the controller restarts"><figcaption>The controller is killed halfway. The robot stops, then carries on after the restart.</figcaption></figure>
+</section>
+
+<section id="experience" class="band">
+<h2>Experience</h2>
+<ol class="jobs">
+<li><p class="when">Aug 2026 to now</p><div><h3>SRE DevOps I and AI Automation</h3><p class="where">Intact Financial Corporation, Montreal</p><ul><li>Triage P1 and P2 production incidents across OpenShift clusters, in applications and infrastructure.</li><li>Maintain Jenkins pipelines, GitHub Actions and Helm configurations.</li></ul></div></li>
+<li><p class="when">May to Jul 2026</p><div><h3>DevSecOps intern</h3><p class="where">Intact Financial Corporation, Montreal</p><ul><li>Built and deployed a Kubernetes operator in Rust for log monitoring and processing.</li><li>Automated deployments with ArgoCD, Kustomize, Helm, Terraform and GitHub Actions.</li></ul></div></li>
+<li><p class="when">Sep to Dec 2025</p><div><h3>Software developer intern</h3><p class="where">StreamWise, Montreal</p><ul><li>Built a concurrent livestream ingest service in Go and measured it under load on Kubernetes.</li></ul></div></li>
+<li><p class="when">Jan to Aug 2025</p><div><h3>Software developer intern</h3><p class="where">Ericsson, Montreal</p><ul><li>Cut backend traffic by 83% with Redis caching and parallel request handling.</li><li>Cut environment setup by 50 minutes per developer with Bash and Docker tooling.</li><li>Built three proof-of-concept apps for 5G and 6G data channels.</li></ul></div></li>
+<li><p class="when">May to Aug 2024</p><div><h3>IT support analyst</h3><p class="where">Immigration and Refugee Board of Canada, Montreal</p><ul><li>Ran network diagnostics and security analysis, and managed user access in Active Directory.</li></ul></div></li>
+<li><p class="when">May to Aug 2023</p><div><h3>Full-stack developer intern</h3><p class="where">Payfacto</p><ul><li>Built a data pipeline in Go and MySQL with 92% test coverage.</li></ul></div></li>
+</ol>
+</section>
+
+<section class="band grey">
+<h2>Education and more</h2>
+<dl class="facts">
+<div><dt>Education</dt><dd>B.Eng. Software Engineering, AI minor, McGill University, 2022 to 2026 (expected)</dd></div>
+<div><dt>Award</dt><dd>Winner, Quebec Engineering Competition, programming</dd></div>
+<div><dt>Languages</dt><dd>French and English. In code: Go, Rust, C++, Python, Java, Bash</dd></div>
+</dl>
+</section>
+
+<section id="contact" class="band dark contact">
+<h2>Let's talk</h2>
+<p>I'm interested in SRE, platform, DevOps and security work.</p>
+<p class="cta"><a class="btn" href="mailto:hello@blacklotus89898.ca?subject=Hello%20Steve">hello@blacklotus89898.ca</a><a class="btn line" href="https://linkedin.com/in/steve-chen-b08308250">LinkedIn</a></p>
+</section>
+</main>
+
+<footer><p>Steve Chen, Montreal</p><p>No cookies, no trackers, no JavaScript.</p><p><a href="https://blacklotus89898.ca/">Lotus Home Cloud</a></p></footer>
+</body>
+</html>
