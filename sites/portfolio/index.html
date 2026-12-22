@@ -32,10 +32,10 @@
 <figure class="flow">
 <figcaption>How a change reaches my own platform</figcaption>
 <ol>
-<li><b>Pull request</b><span>Changes go through git, never by hand</span></li>
+<li><b>Pull request</b><span>I propose cluster changes in Git</span></li>
 <li><b>Automatic checks</b><span>Schemas, policies, security scan, port conflicts</span></li>
 <li><b>ArgoCD deploys</b><span>The cluster follows the repository</span></li>
-<li><b>Probes every 30 seconds</b><span>Each front door, against a 99% target</span></li>
+<li><b>Probes every 30 seconds</b><span>The availability target is 99% over 30 days</span></li>
 <li class="hot"><b>My phone rings</b><span>When the error budget burns too fast</span></li>
 </ol>
 </figure>
@@ -44,7 +44,7 @@
 <section id="work" class="band">
 <div class="title">
 <h2>One platform, run like production</h2>
-<p>More than 20 services on a small Kubernetes cluster at home. The repository is public, and so are 13 written decisions with the options I turned down.</p>
+<p>More than 20 services on a small Kubernetes cluster at home. The public repository includes <a href="https://github.com/Blacklotus89898/Homelab/tree/main/docs/adr">architecture decisions</a> and the alternatives I considered.</p>
 <p><a class="more" href="https://github.com/Blacklotus89898/Homelab">Read the Homelab repository</a></p>
 </div>
 <figure class="shot"><img src="/img/warden-map.png" width="1440" height="900" alt="Warden's status map: two services are red, and a line links a failing front door to the service behind it"><figcaption>The live map in Warden, my incident tool, shown with demo data: two failures and their likely causes.</figcaption></figure>
@@ -63,7 +63,7 @@
 <h2>Platform and DevOps</h2>
 <ul class="cards">
 <li><h3><a href="https://github.com/Blacklotus89898/Petal">Petal</a></h3><p>A pipeline orchestrator. Pipelines live as YAML beside the code they build and run as containers, and every run is recorded.</p><p class="stack">Go, SQLite, React, Docker</p></li>
-<li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/docs/adr/0005-canary-gate-front-door-slo.md">Releases that undo themselves</a></h3><p>A new version of the developer portal gets half of the traffic first. If the front door gets worse, it rolls back by itself.</p><p class="stack">Argo Rollouts, Backstage</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/docs/adr/0005-canary-gate-front-door-slo.md">Releases that undo themselves</a></h3><p>The portal starts with one new replica alongside one stable replica. Argo Rollouts checks the probe success rate and rolls back if the analysis fails.</p><p class="stack">Argo Rollouts, Backstage</p></li>
 <li><h3><a href="https://github.com/Blacklotus89898/Homelab">A paved road for new services</a></h3><p>A portal template starts each new service with the deployment, checks and documentation already in place.</p><p class="stack">Backstage, ArgoCD, Istio</p></li>
 </ul>
 </section>
@@ -81,7 +81,7 @@
 <h2>Security</h2>
 <ul class="cards">
 <li><h3><a href="https://github.com/Blacklotus89898/Homelab">Tripwires at home</a></h3><p>A decoy server sends an alert when somebody touches it. Others report unknown devices and lookups of known dangerous sites.</p><p class="stack">OpenCanary, Pi-hole, Python</p></li>
-<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Closed to the internet</a></h3><p>The services are reachable only at home or through a VPN. Secrets in git are encrypted, and changes are scanned before they merge.</p><p class="stack">WireGuard, Sealed Secrets, Trivy, Kyverno</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Access and deployment checks</a></h3><p>I use WireGuard for remote access, Sealed Secrets for encrypted configuration and automated checks for proposed changes.</p><p class="stack">WireGuard, Sealed Secrets, Trivy, Kyverno</p></li>
 <li><h3><a href="https://github.com/Blacklotus89898/Oscar">Oscar</a></h3><p>My study notes for the OSCP exam and a terminal workspace for authorized labs. It enforces scope and logs every command.</p><p class="stack">Go</p></li>
 </ul>
 </section>
