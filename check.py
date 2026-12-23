@@ -1,4 +1,4 @@
-"""Check both sites before publishing: links, private details, scripts, outside requests."""
+"""Check both sites before publishing: links, private details, inline scripts, outside requests."""
 import pathlib
 import re
 import sys
@@ -15,10 +15,12 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.ids, self.links, self.tags, self.no_alt, self.inline = set(), [], [], 0, 0
+        self.inline_script = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         self.tags.append(tag)
+        self.inline_script += tag == "script" and not a.get("src")
         self.inline += "style" in a or any(k.startswith("on") for k in a)
         self.no_alt += tag == "img" and not a.get("alt")
         if "id" in a:
@@ -34,15 +36,20 @@ for site in ("home", "portfolio"):
         if not (folder / name).is_file():
             problems.append("%s: no %s" % (site, name))
     for f in folder.rglob("*"):
-        if f.suffix in (".html", ".css", ".svg", ".txt") or f.name.startswith("_"):
+        if f.suffix in (".html", ".css", ".svg", ".txt", ".js") or f.name.startswith("_"):
             for m in PRIVATE.finditer(f.read_text("utf8")):
                 problems.append("%s: private or unfinished text: %s" % (f.relative_to(ROOT), m.group()))
+    for f in folder.glob("*.js"):
+        if re.search(r"fetch\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|document\.cookie", f.read_text("utf8")):
+            problems.append("%s: script makes requests or stores data" % f.relative_to(ROOT))
     for f in folder.glob("*.html"):
         p = Page()
         p.feed(f.read_text("utf8"))
         where = "%s/%s" % (site, f.name)
-        if p.inline or "script" in p.tags or "style" in p.tags:
+        if p.inline or p.inline_script or "style" in p.tags:
             problems.append(where + ": inline style or script (the CSP blocks it)")
+        if "script" in p.tags and "script-src 'self'" not in (folder / "_headers").read_text("utf8"):
+            problems.append(where + ": script, but the CSP has no script-src 'self'")
         if p.no_alt:
             problems.append(where + ": image without a description")
         if p.tags.count("h1") != 1:

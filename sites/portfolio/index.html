@@ -56,6 +56,11 @@
 <li><a href="#security"><b>Security</b><span>Tripwires, access checks, OSCP lab work</span></a></li>
 <li><a href="#systems"><b>Systems and C++</b><span>InHouseROS, robotics at McGill</span></a></li>
 </ul>
+<form class="psearch" role="search" action="#" hidden>
+<label for="psq">Search this page</label>
+<div class="psbox"><input id="psq" type="search" placeholder="Try kubernetes, Rust, incidents" autocomplete="off" aria-controls="psr" aria-describedby="pshint"><span id="pshint" class="kbd">Press / to search</span></div>
+<ul id="psr" class="psr" aria-live="polite"></ul>
+</form>
 </section>
 
 <section id="work" class="band">
@@ -141,6 +146,15 @@
 </section>
 </main>
 
-<footer><p>Steve Chen, Montreal</p><p>No cookies, no trackers, no JavaScript. Updated December 2026.</p><p><a href="https://blacklotus89898.github.io/Portfolio/">All projects</a></p><p><a href="https://blacklotus89898.ca/">Lotus Home Cloud</a></p></footer>
+<footer><p>Steve Chen, Montreal</p><p>No cookies, no trackers. Updated December 2026.</p><p><a href="https://blacklotus89898.github.io/Portfolio/">All projects</a></p><p><a href="https://blacklotus89898.ca/">Lotus Home Cloud</a></p></footer>
+<button type="button" class="chat-fab" data-open-chat aria-controls="chat" aria-expanded="false" hidden>Ask a question</button>
+<section id="chat" class="chat" role="dialog" aria-modal="false" aria-labelledby="chat-h" hidden>
+<header class="chat-top"><h2 id="chat-h">Ask about my work</h2><button type="button" class="chat-x" aria-label="Close">×</button></header>
+<div class="chat-log" id="chat-log" aria-live="polite"></div>
+<div class="chat-sugg" id="chat-sugg"></div>
+<form class="chat-form" id="chat-form" action="#"><label class="sr" for="chat-in">Your question</label><input id="chat-in" autocomplete="off" placeholder="Ask about a project, skill or contact"><button class="btn">Send</button></form>
+<p class="chat-note">Answers come from this page by keyword matching. No AI service, nothing is stored or sent.</p>
+</section>
+<script src="/app.js" defer></script>
 </body>
 </html>
