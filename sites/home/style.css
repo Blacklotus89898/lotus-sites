@@ -1,7 +1,7 @@
 @font-face{font-family:Figtree;src:url(/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#062c35);--ink:light-dark(#0b2f38,#e9f6f4);--soft:light-dark(#3d5c63,#a9c9ca);--line:light-dark(#cfe0df,#1d5560);--deep:light-dark(#084a58,#04222a);--pink:#ffb3c8;--hot:#d63a6d;--leaf:light-dark(#14734f,#5be3a0)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -60,3 +60,7 @@ footer{display:flex;flex-wrap:wrap;gap:6px 34px;padding-block:28px;font-size:15p
 @media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.apps,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.apps,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:26px}nav a:not(.btn){display:none}.top{flex-wrap:nowrap}.brand{font-size:17px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.top{position:sticky;top:0;z-index:10}
+.hero p.mail{font-size:16px;margin-top:16px}
+.hero .mail a{color:#fff}
