@@ -9,6 +9,11 @@
 <meta property="og:description" content="A self-hosted Kubernetes platform, the Go services that run on it, and robotics middleware in C++.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio.blacklotus89898.ca/">
+<meta property="og:image" content="https://portfolio.blacklotus89898.ca/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Steve Chen, SRE and platform engineer, next to the Warden status map">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://portfolio.blacklotus89898.ca/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +24,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
 <a class="brand" href="/">Steve Chen</a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="https://github.com/Blacklotus89898">GitHub</a></nav>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="wide" href="https://github.com/Blacklotus89898">GitHub</a></nav>
 </header>
 
 <main id="main">
@@ -41,6 +46,18 @@
 </figure>
 </section>
 
+<section class="band start" aria-labelledby="start">
+<h2 id="start">Short on time? Start here</h2>
+<p class="now"><b>Now:</b> SRE at Intact, triaging P1 and P2 incidents on OpenShift. <b>Before:</b> DevSecOps intern at Intact, developer intern at Ericsson and StreamWise. <a href="#experience">Full experience</a></p>
+<ul class="paths">
+<li><a href="#reliability"><b>Hiring for SRE</b><span>Error budgets, Warden, a dead-man's switch</span></a></li>
+<li><a href="#platform"><b>Platform and DevOps</b><span>Petal, releases that undo themselves, a paved road</span></a></li>
+<li><a href="#ai"><b>AI engineering</b><span>Tulip, DaVinci, Sprout</span></a></li>
+<li><a href="#security"><b>Security</b><span>Tripwires, access checks, OSCP lab work</span></a></li>
+<li><a href="#systems"><b>Systems and C++</b><span>InHouseROS, robotics at McGill</span></a></li>
+</ul>
+</section>
+
 <section id="work" class="band">
 <div class="title">
 <h2>One platform, run like production</h2>
@@ -50,25 +67,25 @@
 <figure class="shot"><img src="/img/warden-map.png" width="1440" height="900" alt="Warden's status map: two services are red, and a line links a failing front door to the service behind it"><figcaption>The live map in Warden, my incident tool, shown with demo data: two failures and their likely causes.</figcaption></figure>
 </section>
 
-<section class="band grey">
+<section id="reliability" class="band grey">
 <h2>Reliability</h2>
 <ul class="cards">
-<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Alerts with an error budget</a></h3><p>Each front door has a 99% target over 30 days. Burn-rate alerts separate a real outage from a short blip.</p><p class="stack">VictoriaMetrics, Grafana, blackbox probes</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab/tree/main/infrastructure/blackbox-exporter">Alerts with an error budget</a></h3><p>Each front door has a 99% target over 30 days. Burn-rate alerts separate a real outage from a short blip.</p><p class="stack">VictoriaMetrics, Grafana, blackbox probes</p></li>
 <li><h3><a href="https://github.com/Blacklotus89898/Warden">Warden</a></h3><p>When an alert fires, it collects the pods, logs, events and matching runbook in one place. It can read the cluster but never change it.</p><p class="stack">Go, Kubernetes API</p></li>
 <li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/docs/adr/0004-dead-man-switch-push-heartbeat.md">A dead-man's switch</a></h3><p>A cluster that is down can't send an alert. So GitHub watches for its heartbeat and opens an issue when it stops.</p><p class="stack">CronJob, GitHub Actions</p></li>
 </ul>
 </section>
 
-<section class="band">
+<section id="platform" class="band">
 <h2>Platform and DevOps</h2>
 <ul class="cards">
 <li><h3><a href="https://github.com/Blacklotus89898/Petal">Petal</a></h3><p>A pipeline orchestrator. Pipelines live as YAML beside the code they build and run as containers, and every run is recorded.</p><p class="stack">Go, SQLite, React, Docker</p></li>
 <li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/docs/adr/0005-canary-gate-front-door-slo.md">Releases that undo themselves</a></h3><p>The portal starts with one new replica alongside one stable replica. Argo Rollouts checks the probe success rate and rolls back if the analysis fails.</p><p class="stack">Argo Rollouts, Backstage</p></li>
-<li><h3><a href="https://github.com/Blacklotus89898/Homelab">A paved road for new services</a></h3><p>A portal template starts each new service with the deployment, checks and documentation already in place.</p><p class="stack">Backstage, ArgoCD, Istio</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab/tree/main/templates/homelab-service">A paved road for new services</a></h3><p>A portal template starts each new service with the deployment, checks and documentation already in place.</p><p class="stack">Backstage, ArgoCD, Istio</p></li>
 </ul>
 </section>
 
-<section class="band dark">
+<section id="ai" class="band dark">
 <div class="title"><h2>AI with a hand on the brake</h2><p>I like models that propose, and plain code or a person that decides.</p></div>
 <ul class="cards">
 <li><h3><a href="https://github.com/Blacklotus89898/Tulip">Tulip</a></h3><p>A trading agent that runs on paper money. Claude can propose a trade, fixed risk rules can refuse it, and every step lands in a journal.</p><p class="stack">Go, SQLite, MCP</p></li>
@@ -77,23 +94,23 @@
 </ul>
 </section>
 
-<section class="band">
+<section id="security" class="band">
 <h2>Security</h2>
 <ul class="cards">
-<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Tripwires at home</a></h3><p>A decoy server sends an alert when somebody touches it. Others report unknown devices and lookups of known dangerous sites.</p><p class="stack">OpenCanary, Pi-hole, Python</p></li>
-<li><h3><a href="https://github.com/Blacklotus89898/Homelab">Access and deployment checks</a></h3><p>I use WireGuard for remote access, Sealed Secrets for encrypted configuration and automated checks for proposed changes.</p><p class="stack">WireGuard, Sealed Secrets, Trivy, Kyverno</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/services/opencanary/docs/index.md">Tripwires at home</a></h3><p>A decoy server sends an alert when somebody touches it. Others report unknown devices and lookups of known dangerous sites.</p><p class="stack">OpenCanary, Pi-hole, Python</p></li>
+<li><h3><a href="https://github.com/Blacklotus89898/Homelab/blob/main/docs/overview.md#constraints-design-in-this-order">Access and deployment checks</a></h3><p>I use WireGuard for remote access, Sealed Secrets for encrypted configuration and automated checks for proposed changes.</p><p class="stack">WireGuard, Sealed Secrets, Trivy, Kyverno</p></li>
 <li><h3><a href="https://github.com/Blacklotus89898/Oscar">Oscar</a></h3><p>My study notes for the OSCP exam and a terminal workspace for authorized labs. It enforces scope and logs every command.</p><p class="stack">Go</p></li>
 </ul>
 </section>
 
-<section class="band grey split">
+<section id="systems" class="band grey split">
 <div>
 <h2>Close to the metal</h2>
 <p class="large"><a href="https://github.com/Blacklotus89898/InHouseROS">InHouseROS</a> is my own robotics middleware in C++. Programs share typed messages through shared memory, or over the network.</p>
 <p>If a program dies while it writes, the others never see half a message. Its tests run under address, undefined-behaviour and thread sanitizers.</p>
 <p>At McGill Robotics I lead software development and built a low-latency video link for driving the robot remotely.</p>
 </div>
-<figure class="shot"><img src="/img/demo-robot.gif" width="400" height="400" loading="lazy" alt="A simulated robot drives a square, stops when its controller is killed, and continues after the controller restarts"><figcaption>The controller is killed halfway. The robot stops, then carries on after the restart.</figcaption></figure>
+<figure class="shot"><picture><source srcset="/img/demo-robot-still.png" media="(prefers-reduced-motion: reduce)"><img src="/img/demo-robot.gif" width="400" height="400" loading="lazy" alt="A simulated robot drives a square, stops when its controller is killed, and continues after the controller restarts"></picture><figcaption>The controller is killed halfway. The robot stops, then carries on after the restart.</figcaption></figure>
 </section>
 
 <section id="experience" class="band">
@@ -124,6 +141,6 @@
 </section>
 </main>
 
-<footer><p>Steve Chen, Montreal</p><p>No cookies, no trackers, no JavaScript.</p><p><a href="https://blacklotus89898.ca/">Lotus Home Cloud</a></p></footer>
+<footer><p>Steve Chen, Montreal</p><p>No cookies, no trackers, no JavaScript. Updated December 2026.</p><p><a href="https://blacklotus89898.github.io/Portfolio/">All projects</a></p><p><a href="https://blacklotus89898.ca/">Lotus Home Cloud</a></p></footer>
 </body>
 </html>

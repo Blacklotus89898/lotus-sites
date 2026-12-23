@@ -2,7 +2,7 @@
 @font-face{font-family:"Inter Tight";src:url(/fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--grey:light-dark(#d5dbe0,#23282d);--ink:light-dark(#111,#f2f4f5);--soft:light-dark(#434b52,#b4bdc4);--line:light-dark(#111,#5c666e);--red:#d9200f;--mark:#e8251a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -74,3 +74,30 @@ footer{display:flex;flex-wrap:wrap;gap:6px 34px;padding-block:28px;font-size:15p
 @media(max-width:860px){.hero,.split,.cards,.facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.jobs>li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* sticky bar, external links, start paths, print */
+.top{position:sticky;top:0;z-index:10}
+main a[href^="https://"]:not(.btn)::after{content:"\2197" / "";font-size:.75em;margin-left:.2em;text-decoration:none;display:inline-block}
+.start{padding-block:clamp(36px,4.5vw,60px)}
+.start h2{font-size:clamp(24px,2.6vw,32px)}
+.now{margin-top:14px;max-width:46em;color:var(--soft)}
+.now b{color:var(--ink)}
+.paths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
+.paths a{display:block;height:100%;text-decoration:none;border:2px solid var(--line);border-radius:6px;padding:14px 16px}
+.paths a:hover{border-color:var(--red);background:var(--grey)}
+.paths b{display:block;font:650 17px/1.25 "Inter Tight",Inter,sans-serif}
+.paths span{display:block;margin-top:4px;font-size:14px;line-height:1.4;color:var(--soft)}
+@media(max-width:860px){.paths{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.top{gap:4px 16px;padding-block:10px}.brand{font-size:18px}nav{gap:4px 16px}.wide{display:none}.paths{grid-template-columns:minmax(0,1fr)}}
+@media print{
+.top,.skip,.start,.flow,.shot,footer{display:none}
+body{font-size:11pt;background:#fff;color:#000}
+.hero,.band,.grey,.dark{background:none;color:#000;--soft:#333;--line:#999;padding:10px 0}
+.hero{display:block}
+h1{font-size:24pt}h2{font-size:16pt}h3{font-size:12pt}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;margin-top:10px}
+.band,.jobs>li,.cards li{break-inside:avoid}
+main a[href^="https://"]:not(.btn)::after{content:none}
+.btn{background:none;color:#000;border:1px solid #000;padding:2px 8px}
+.who .cta .btn[href^="mailto"]::after{content:" (hello@blacklotus89898.ca)"}
+}
